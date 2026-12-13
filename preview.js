@@ -1,14 +1,15 @@
 // Client preview only: the other pages and the form backend do not exist yet.
 // Remove the <script> tag for preview.js when building the real site.
 (() => {
+  // Each selector lists the version 1 match first, then the version 2 match.
   const SECTIONS = {
     top: "body",
-    about: ".why-grid",
+    about: ".why-grid, #about",
     services: ".services-grid",
-    opportunities: ".featured",
-    process: ".process",
-    resources: ".resources",
-    contact: ".contact",
+    opportunities: ".featured, #listings",
+    process: ".process-grid",
+    resources: ".resources, #insights",
+    contact: ".contact, #contact",
   };
 
   const TARGETS = {
@@ -23,6 +24,10 @@
     "/franchising/for-franchisors/": "process",
     "/blog/": "resources",
     "/about/contact-us/": "contact",
+    "/contact/": "contact",
+    "/services/business-brokerage/": "services",
+    "/services/business-valuation/": "services",
+    "/services/mergers-acquisitions/": "services",
   };
 
   const PAGE_NOTICE = "This page is not part of the preview yet.";
@@ -51,28 +56,47 @@
     Object.entries(SECTIONS).map(([id, selector]) => {
       const match = document.querySelector(selector);
       const section = match.closest("section") || match;
-      section.id = id;
+      section.id ||= id;
       section.style.scrollMarginTop = HEADER_OFFSET;
       return [id, section];
     })
   );
 
   document.querySelectorAll('a[href^="/"], a[href="#"]').forEach((link) => {
-    const id = TARGETS[link.getAttribute("href")];
+    const href = link.getAttribute("href");
+    // A bare "#" means home, except on the placeholder social icons.
+    const id = href === "#" && !link.closest(".socials") ? "top" : TARGETS[href];
     // A link to the section it already sits in would look dead, so explain instead.
     const hasTarget = id && (id === "top" || !sections[id].contains(link));
-    link.setAttribute("href", hasTarget ? `#${id}` : "#");
+    link.setAttribute("href", hasTarget ? `#${sections[id].id}` : "#");
     link.addEventListener("click", (event) => {
-      document.querySelector(".nav").classList.remove("open");
       if (hasTarget) return;
       event.preventDefault();
       notify(PAGE_NOTICE);
     });
   });
 
-  document.querySelector(".form").addEventListener("submit", (event) => {
+  // Close the mobile menu after any menu link, including plain #section links.
+  const nav = document.querySelector(".nav");
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) nav.classList.remove("open");
+  });
+
+  // Assigning onsubmit also replaces any inline handler on the form.
+  document.querySelector(".form, .contact-form").onsubmit = (event) => {
     event.preventDefault();
     event.target.reset();
     notify(FORM_NOTICE);
-  });
+  };
+
+  // Version 2 ships a placeholder menu button, so give it a working dropdown.
+  const menuButton = document.querySelector(".mobile-menu");
+  if (menuButton) {
+    const style = document.createElement("style");
+    style.textContent =
+      "@media(max-width:760px){.nav.open{display:flex;position:absolute;left:0;right:0;top:100%;" +
+      "flex-direction:column;gap:14px;padding:18px 22px;background:#fff;border-bottom:1px solid #e7eaf0}}";
+    document.head.append(style);
+    menuButton.onclick = () => nav.classList.toggle("open");
+  }
 })();
