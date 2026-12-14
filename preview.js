@@ -86,12 +86,14 @@
     if (event.target.closest("a")) nav.classList.remove("open");
   });
 
-  // Assigning onsubmit also replaces any inline handler on the form.
-  document.querySelector(".form, .contact-form").onsubmit = (event) => {
-    event.preventDefault();
-    event.target.reset();
-    notify(FORM_NOTICE);
-  };
+  // Assigning onsubmit also replaces any inline handler on a form.
+  document.querySelectorAll(".form, .contact-form").forEach((form) => {
+    form.onsubmit = (event) => {
+      event.preventDefault();
+      form.reset();
+      notify(FORM_NOTICE);
+    };
+  });
 
   // Version 2 ships a placeholder menu button, so give it a working dropdown.
   const menuButton = document.querySelector(".mobile-menu");
