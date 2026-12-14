@@ -12,6 +12,7 @@
     contact: ".contact, #contact",
   };
 
+  // A page can add or override targets with element ids (see v3/index.html).
   const TARGETS = {
     "/": "top",
     "/about/": "about",
@@ -28,6 +29,7 @@
     "/services/business-brokerage/": "services",
     "/services/business-valuation/": "services",
     "/services/mergers-acquisitions/": "services",
+    ...window.PREVIEW_TARGETS,
   };
 
   const PAGE_NOTICE = "This page is not part of the preview yet.";
@@ -53,12 +55,13 @@
   };
 
   const sections = Object.fromEntries(
-    Object.entries(SECTIONS).map(([id, selector]) => {
+    Object.entries(SECTIONS).flatMap(([id, selector]) => {
       const match = document.querySelector(selector);
+      if (!match) return [];
       const section = match.closest("section") || match;
       section.id ||= id;
       section.style.scrollMarginTop = HEADER_OFFSET;
-      return [id, section];
+      return [[id, section]];
     })
   );
 
@@ -67,8 +70,9 @@
     // A bare "#" means home, except on the placeholder social icons.
     const id = href === "#" && !link.closest(".socials") ? "top" : TARGETS[href];
     // A link to the section it already sits in would look dead, so explain instead.
-    const hasTarget = id && (id === "top" || !sections[id].contains(link));
-    link.setAttribute("href", hasTarget ? `#${sections[id].id}` : "#");
+    const target = id && (sections[id] || document.getElementById(id));
+    const hasTarget = target && (id === "top" || !target.contains(link));
+    link.setAttribute("href", hasTarget ? `#${target.id}` : "#");
     link.addEventListener("click", (event) => {
       if (hasTarget) return;
       event.preventDefault();
