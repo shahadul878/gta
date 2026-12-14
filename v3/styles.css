@@ -299,3 +299,42 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Client colour palette. The red call-to-action buttons stay. */
+:root { --navy: #102a43; --navy2: #1c3d5e; --blue: #185a8d; --gold: #c5a059; --ink: #263238; --soft: #f4f6f8; }
+#broker { background: #fff; }
+.eyebrow, .text-link, .textlink, .section-head .textlink, .menu a:hover, .more-reading a, .blog-content small { color: var(--blue); }
+.dark .eyebrow, .hero .eyebrow, .process-card .step, .process-card a, .steps-link a { color: var(--gold); }
+.path-card { border-top-color: var(--gold); }
+.path-icon { background: #f7f1e4; color: var(--navy); }
+.trust-icon, .benefit-mark, .quote-mark, .service-card .number { color: var(--gold); }
+.brokerage { border-left-color: var(--gold); }
+.sub, .monogram { border-color: var(--gold); }
+.photo-panel:after { border-color: var(--gold); }
+.footer { background: var(--navy); border-top: 1px solid rgba(255, 255, 255, .14); }
+
+.paths { padding-top: 22px; }
+.paths-wrap { margin-top: 0; }
+.paths-title { margin: 0 0 14px; text-align: center; color: var(--navy); font: 700 1.6rem/1.2 var(--serif); }
+.listing-facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0 0 15px; font-size: .78rem; }
+.listing-facts dt { color: var(--muted); }
+.listing-facts dd { margin: 0; text-align: right; color: var(--navy); font-weight: 700; }
+.listing-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+.steps-title { margin: 48px 0 18px; text-align: center; font: 700 1.5rem var(--serif); }
+.sale-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.sale-steps li { counter-increment: step; padding: 18px 16px; border-top: 3px solid var(--gold); background: rgba(255, 255, 255, .06); font-size: .9rem; font-weight: 700; }
+.sale-steps li::before { content: counter(step); display: block; margin-bottom: 6px; color: var(--gold); font: 700 1.4rem var(--serif); }
+.steps-link { margin: 20px 0 0; text-align: center; font-size: .9rem; font-weight: 700; }
+
+@media (max-width: 960px) { .sale-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .sale-steps { grid-template-columns: 1fr; }
+  .paths-title { font-size: 1.3rem; }
+  .listing-actions .btn { width: 100%; }
+}
+
+/* Keep the four pathways high on the page now that they have a heading. */
+.hero-inner { padding-bottom: 22px; }
+.paths { padding-top: 14px; }
+.paths-title { margin-bottom: 10px; font-size: 1.35rem; }
+@media (max-width: 760px) { .hero-inner { padding-bottom: 28px; } }

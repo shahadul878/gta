@@ -14,6 +14,9 @@
     listing("Franchise", "Established Pizza Franchise", "Burlington", "Availability to confirm", "Price on request", "Further information on enquiry", "1513104890138-7c749659a591"),
   ];
 
+  // Shown only where the seller authorises it; replace per listing on the live site.
+  const FACTS = [["Revenue", "On request"], ["Cash flow", "On request"], ["Reference", "To be assigned"]];
+
   const create = (tag, className = "", ...children) => {
     const element = document.createElement(tag);
     element.className = className;
@@ -24,12 +27,13 @@
   const toCard = ({ badge, title, location, status, price, priceNote, image, url }) => {
     const picture = create("div", "listing-image", create("span", "listing-badge", badge));
     picture.style.backgroundImage = `url("${image}")`;
-    const link = create("a", "text-link", "View details →");
+    const link = create("a", "text-link", "View Details →");
     link.href = url;
     return create("article", "listing-card", picture,
       create("div", "listing-content",
         create("h3", "", title),
         create("div", "listing-meta", create("span", "", `⌖ ${location}`), create("span", "", `◷ ${status}`)),
+        create("dl", "listing-facts", ...FACTS.flatMap(([term, value]) => [create("dt", "", term), create("dd", "", value)])),
         create("div", "listing-price", create("strong", "", price, create("small", "", priceNote)), link)));
   };
 
