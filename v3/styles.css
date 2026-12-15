@@ -367,3 +367,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .paths-panel .path-card p { font-size: .78rem; }
 }
 @media (max-width: 340px) { .paths-panel .paths-grid { grid-template-columns: 1fr; } }
+
+/* Pathways: same width and centred heading as the other sections. */
+.paths-panel { max-width: none; text-align: center; }
+.paths-panel .paths-title { text-align: center; font-size: clamp(2rem, 3.3vw, 2.8rem); line-height: 1.16; margin-bottom: 10px; }
+.paths-sub { max-width: 640px; margin: 0 auto 26px; }
+.paths-panel .path-card { text-align: left; }
+@media (min-width: 1051px) { .paths-panel .paths-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 760px) { .paths-panel .paths-title { font-size: 1.6rem; } }
