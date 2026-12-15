@@ -400,3 +400,6 @@ section[id] { scroll-margin-top: 92px; }
   .header-inner { gap: 12px; }
   .header-cta { padding: 11px 14px; font-size: 12.5px; }
 }
+
+/* The credentials strip now sits between two sections, so it needs its own edge. */
+.trust { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
