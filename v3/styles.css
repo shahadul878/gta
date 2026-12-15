@@ -337,3 +337,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .paths { padding-top: 14px; }
 .paths-title { margin-bottom: 10px; font-size: 1.35rem; }
 @media (max-width: 760px) { .hero-inner { padding-bottom: 28px; } }
+
+/* Playfair is only loaded in bold weights, so the credentials use the body font. */
+#broker h2 .creds { font-family: "DM Sans", Arial, sans-serif; font-weight: 400; }
